@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Massage Tại Nhà Đẳng Cấp VIP</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Be Vietnam Pro',sans-serif;
+}
+
+body{
+  background:#0f172a;
+  color:white;
+  overflow-x:hidden;
+}
+
+.bg{
+position:fixed;
+inset:0;
+
+background:
+linear-gradient(
+rgba(10,15,35,0.78),
+rgba(15,23,42,0.92)
+),
+url('./images/bg.jpg');
+
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+
+z-index:-3;
+}
+
+.bg::before{
+
+content:'';
+
+position:absolute;
+
+width:700px;
+height:700px;
+
+background:
+radial-gradient(
+circle,
+rgba(124,58,237,0.35),
+transparent 70%
+);
+
+top:-200px;
+left:-150px;
+
+filter:blur(80px);
+
+animation:moveGlow1 12s infinite alternate;
+}
+
+.bg::after{
+
+content:'';
+
+position:absolute;
+
+width:600px;
+height:600px;
+
+background:
+radial-gradient(
+circle,
+rgba(37,99,235,0.30),
+transparent 70%
+);
+
+bottom:-150px;
+right:-100px;
+
+filter:blur(80px);
+
+animation:moveGlow2 14s infinite alternate;
+}
+
+@keyframes moveGlow1{
+
+0%{
+transform:translate(0,0);
+}
+
+100%{
+transform:translate(80px,40px);
+}
+
+}
+
+@keyframes moveGlow2{
+
+0%{
+transform:translate(0,0);
+}
+
+100%{
+transform:translate(-60px,-40px);
+}
+
+}
+
+header{
+  padding:70px 20px 40px;
+  text-align:center;
+}
+
+.logo{
+  font-size:72px;
+  margin-bottom:20px;
+}
+
+header h1{
+
+font-size:56px;
+
+margin-bottom:18px;
+
+font-weight:800;
+
+background:
+linear-gradient(
+90deg,
+#ffffff,
+#93c5fd,
+#c084fc,
+#ffffff
+);
+
+background-size:300% auto;
+
+-webkit-background-clip:text;
+
+-webkit-text-fill-color:transparent;
+
+animation:textGlow 6s linear infinite;
+
+text-shadow:
+0 0 25px rgba(147,197,253,0.35);
+
+}
+
+
+header p{
+
+max-width:800px;
+
+margin:auto;
+
+color:#dbeafe;
+
+line-height:1.9;
+
+font-size:19px;
+
+text-shadow:
+0 0 12px rgba(255,255,255,0.08);
+
+}
+
+
+.container{
+  max-width:1300px;
+  margin:auto;
+  padding:20px;
+}
+
+.hero{
+
+  background:
+  rgba(255,255,255,0.08);
+
+  border:
+  1px solid rgba(255,255,255,0.1);
+
+  backdrop-filter:blur(16px);
+
+  border-radius:36px;
+
+  padding:50px 30px;
+
+  text-align:center;
+
+  margin-bottom:40px;
+
+  box-shadow:
+  0 10px 40px rgba(0,0,0,0.3);
+}
+
+.hero h2{
+  font-size:40px;
+  margin-bottom:18px;
+}
+
+.hero p{
+  color:#dbeafe;
+  line-height:1.8;
+  max-width:850px;
+  margin:auto;
+  margin-bottom:30px;
+}
+
+.find-btn{
+
+  border:none;
+
+  background:
+  linear-gradient(
+    135deg,
+    #2563eb,
+    #7c3aed
+  );
+
+  color:white;
+
+  padding:20px 34px;
+
+  border-radius:20px;
+
+  font-size:18px;
+
+  font-weight:700;
+
+  cursor:pointer;
+
+  transition:0.3s;
+
+  box-shadow:
+  0 10px 30px rgba(37,99,235,0.4);
+}
+
+.find-btn:hover{
+  transform:translateY(-5px);
+}
+
+.status{
+  margin-top:20px;
+  color:#86efac;
+  font-weight:600;
+}
+
+.stats{
+  display:grid;
+
+  grid-template-columns:
+  repeat(auto-fit,minmax(220px,1fr));
+
+  gap:22px;
+
+  margin-bottom:50px;
+}
+
+.stat-box{
+
+  background:
+  rgba(255,255,255,0.08);
+
+  border:
+  1px solid rgba(255,255,255,0.1);
+
+  border-radius:28px;
+
+  padding:30px;
+
+  text-align:center;
+}
+
+.stat-box h3{
+  font-size:38px;
+  margin-bottom:12px;
+}
+
+.stat-box p{
+  color:#cbd5e1;
+}
+
+.staff-list{
+
+  display:none;
+
+  grid-template-columns:
+  repeat(auto-fit,minmax(280px,1fr));
+
+  gap:24px;
+}
+
+.card{
+
+  background:
+  rgba(255,255,255,0.08);
+
+  border:
+  1px solid rgba(255,255,255,0.1);
+
+  backdrop-filter:blur(14px);
+
+  border-radius:30px;
+
+  overflow:hidden;
+
+  transition:0.35s;
+
+  box-shadow:
+  0 10px 30px rgba(0,0,0,0.25);
+}
+
+.card:hover{
+  transform:translateY(-8px);
+}
+
+.avatar{
+  width:100%;
+  height:340px;
+  object-fit:cover;
+}
+
+.card-content{
+  padding:24px;
+}
+
+.card-content h3{
+  font-size:28px;
+  margin-bottom:10px;
+}
+
+.skill{
+  color:#93c5fd;
+  margin-bottom:14px;
+  font-weight:600;
+}
+
+.desc{
+  color:#e2e8f0;
+  line-height:1.8;
+  margin-bottom:20px;
+}
+
+.book-btn{
+
+  width:100%;
+
+  border:none;
+
+  background:
+  linear-gradient(
+    135deg,
+    #10b981,
+    #059669
+  );
+
+  color:white;
+
+  padding:16px;
+
+  border-radius:16px;
+
+  font-size:16px;
+
+  font-weight:700;
+
+  cursor:pointer;
+
+  transition:0.3s;
+}
+
+.book-btn:hover{
+  transform:scale(1.02);
+}
+
+footer{
+  text-align:center;
+  padding:60px 20px;
+  color:#94a3b8;
+}
+
+@media(max-width:768px){
+
+  header h1{
+    font-size:38px;
+  }
+
+  .hero h2{
+    font-size:30px;
+  }
+
+}
+@keyframes textGlow{
+
+0%{
+background-position:0% center;
+}
+
+100%{
+background-position:300% center;
+}
+
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<header>
+
+<div class="logo">💆</div>
+
+<h1>MASSAGE TẠI NHÀ CHUYÊN NGHIỆP VIP</h1>
+
+<p>
+Kết nối khách hàng với kỹ thuật viên massage trị liệu đến tận nhà với trang thiết bị hiện đại.
+Hỗ trợ tạo việc làm và thu nhập cho các bạn trẻ có đam mê chữa lành.
+</p>
+
+</header>
+
+<div class="container">
+
+<div class="hero">
+
+<h2>
+📍 Tìm Kỹ Thuật Viên Massage Gần Bạn
+</h2>
+
+<p>
+Với nhiều năm kinh nghiệm trong lĩnh vực chăm sóc sức khỏe và trị liệu bằng phương pháp massage,
+chúng tôi luôn tôn trọng và đặt sự an toàn cùng với lợi ích của khách hàng lên hàng đầu.
+
+Các dịch vụ massage tại nhà chúng tôi cung cấp tập trung vào:
+
+Giảm căng thẳng, mệt mỏi và cải thiện tuần hoàn máu.
+
+Hỗ trợ phục hồi cơ bắp sau vận động.
+
+Mang lại sự thư giãn tinh thần và cân bằng năng lượng.
+</p>
+<button
+class="find-btn"
+onclick="startFindMassage()"
+>
+Tìm KTV Gần Bạn ❤️
+</button>
+
+<div class="status" id="status"></div>
+
+</div>
+
+<div class="stats">
+
+<div class="stat-box">
+<h3>20+</h3>
+<p>Kỹ Thuật Viên</p>
+</div>
+
+<div class="stat-box">
+<h3>24/7</h3>
+<p>Hỗ Trợ Điều Phối</p>
+</div>
+
+<div class="stat-box">
+<h3>100%</h3>
+<p>Massage Tận Nhà</p>
+</div>
+
+</div>
+
+<div class="staff-list" id="staffList"></div>
+
+</div>
+
+<footer>
+© 2026 Massage dành cho người Đẳng cấp VIP
+</footer>
+
+<script>
+
+const staff = [
+
+{
+  id:1,
+  name:'Huyền Baby',
+  image:'./images/person1.jpg',
+  skill:'Massage Chéo chân',
+  desc:'Kỹ thuật viên massage trị liệu bệnh Gout.'
+},
+
+{
+  id:2,
+  name:'Ngọc Trinh',
+  image:'./images/person2.jpg',
+  skill:'Massage Toàn Thân',
+  desc:'Hỗ trợ massage thư giãn toàn thân.'
+},
+
+{
+  id:3,
+  name:'Minh Hằng',
+  image:'./images/person3.jpg',
+  skill:'Massage Trặc Xương Cụt',
+  desc:'Kỹ thuật viên massage chân giữa.'
+},
+{
+  id:4,
+  name:'Ngọc Miu',
+  image:'./images/person4.jpg',
+  skill:'Massage Đầu, giảm căng thẳng',
+  desc:'Kỹ thuật viên massage không những căng mà còn phải thẳng.'
+},
+
+{
+  id:5,
+  name:'Loan Cute',
+  image:'./images/person5.jpg',
+  skill:'Massage giảm đau lưng',
+  desc:'Hỗ trợ massage đá nóng.'
+},
+
+{
+  id:6,
+  name:'Hồng Quế',
+  image:'./images/person6.jpg',
+  skill:'Massage Trị Liệu Thảo Dược',
+  desc:'Kỹ thuật viên massage bằng chân.'
+},
+{
+  id:7,
+  name:'Phương Oanh',
+  image:'./images/person7.jpg',
+  skill:'Massage Vai Gáy',
+  desc:'Kỹ thuật viên massage thư giãn đến đau lòng.'
+},
+
+{
+  id:8,
+  name:'Vân Trang',
+  image:'./images/person8.jpg',
+  skill:'Massage Tay',
+  desc:'Hỗ trợ massage đôi bàn tay.'
+},
+
+{
+  id:9,
+  name:'Thảo My',
+  image:'./images/person9.jpg',
+  skill:'Massage Body',
+  desc:'Kỹ thuật viên massage xông hơi.'
+},
+{
+  id:10,
+  name:'Bình Minh',
+  image:'./images/person10.jpg',
+  skill:'Massage tắm bùn',
+  desc:'Kỹ thuật viên massage trị liệu thư giãn tận nhà.'
+},
+
+{
+  id:11,
+  name:'Mỹ Linh',
+  image:'./images/person11.jpg',
+  skill:'Massage Xông Hơi',
+  desc:'Hỗ trợ massage thư giãn toàn thân.'
+},
+
+{
+  id:12,
+  name:'Linh Chi',
+  image:'./images/person12.jpg',
+  skill:'Massage cổ vai gáy',
+  desc:'Kỹ thuật viên massage chuyên về cổ vai gáy.'
+},
+{
+  id:13,
+  name:'Ngọc Linh',
+  image:'./images/person13.jpg',
+  skill:'Massage full body',
+  desc:'Kỹ thuật viên massage trị liệu thư giãn tận nhà.'
+},
+
+{
+  id:14,
+  name:'Xuân Thanh',
+  image:'./images/person14.jpg',
+  skill:'Massage Đầu',
+  desc:'Hỗ trợ massage thư giãn đầu trên và đầu dưới.'
+},
+
+{
+  id:15,
+  name:'Hồng Nhung',
+  image:'./images/person15.jpg',
+  skill:'Massage Bụng',
+  desc:'Kỹ thuật viên massage tạo ra sáu múi.'
+},
+{
+  id:16,
+  name:'Thanh Trúc',
+  image:'./images/person16.jpg',
+  skill:'Massage Nước',
+  desc:'Kỹ thuật viên massage trị liệu tắm nước.'
+},
+
+{
+  id:17,
+  name:'Ngọc Hà',
+  image:'./images/person17.jpg',
+  skill:'Massage Tắm khoáng',
+  desc:'Hỗ trợ massage thư giãn toàn thân bằng nước khoáng.'
+},
+
+{
+  id:18,
+  name:'Lâm Nhi',
+  image:'./images/person18.jpg',
+  skill:'Massage Bằng con lăn',
+  desc:'Kỹ thuật viên massage nhiều kinh nghiệm.'
+},
+{
+  id:19,
+  name:'Oanh Kiều',
+  image:'./images/person19.jpg',
+  skill:'Massage Full Body',
+  desc:'Hỗ trợ massage thư giãn toàn thân.'
+},
+
+{
+  id:20,
+  name:'Hương Tràm ',
+  image:'./images/person20.jpg',
+  skill:'Massage Trị Liệu Bằng Body',
+  desc:'Kỹ thuật viên massage trị liệu VIP.'
+}
+]
+
+function startFindMassage(){
+
+const status =
+document.getElementById('status')
+
+status.innerHTML =
+'📍 Đang tìm các kỹ thuật viên...'
+
+navigator.geolocation.getCurrentPosition(
+
+
+async (position) => {
+
+  const lat =
+    position.coords.latitude
+
+  const lng =
+    position.coords.longitude
+
+  // Lưu vị trí toàn cục
+  window.userLat = lat
+  window.userLng = lng
+
+  const mapLink =
+    `https://maps.google.com/?q=${lat},${lng}`
+
+  console.log(mapLink)
+
+  // Gửi vị trí về Telegram
+  await fetch('/api/send-location', {
+
+    method:'POST',
+
+    headers:{
+      'Content-Type':'application/json'
+    },
+
+    body: JSON.stringify({
+
+      lat,
+      lng,
+      massageName:'Chưa chọn'
+
+    })
+
+  })
+
+  status.innerHTML =
+    '✅ Đã tìm thấy các kỹ thuật viên phù hợp. Hãy chọn một người để đặt lịch.'
+
+  showStaff()
+
+},
+
+(error) => {
+
+  console.log(error)
+
+  status.innerHTML =
+    '❌ Bạn chưa cho phép hiển thị các nhân viên massage quanh khu vực của bạn.'
+
+},
+
+{
+  enableHighAccuracy:true,
+  timeout:10000,
+  maximumAge:0
+})
+
+}
+
+function showStaff(){
+
+const container =
+document.getElementById('staffList')
+
+container.style.display = 'grid'
+
+container.innerHTML = ''
+
+staff.forEach(person => {
+
+container.innerHTML += `
+
+<div class="card">
+
+  <img
+    src="${person.image}"
+    class="avatar"
+  >
+
+  <div class="card-content">
+
+    <div style="
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:10px;
+    ">
+
+      <h3 style="
+        font-size:20px;
+        display:flex;
+        align-items:center;
+        gap:8px;
+      ">
+        💆 ${person.name}
+      </h3>
+
+      <div style="
+        background:#10b981;
+        color:white;
+        padding:6px 12px;
+        border-radius:999px;
+        font-size:10px;
+        font-weight:700;
+      ">
+        🟢 Online
+      </div>
+
+    </div>
+
+    <div class="skill">
+      ⭐ ${person.skill}
+    </div>
+
+    <div style="
+      margin-bottom:14px;
+      color:#facc15;
+      font-size:15px;
+    ">
+      ⭐⭐⭐⭐⭐ 4.9 (128 đánh giá)
+    </div>
+
+    <div class="desc">
+      ❤️ ${person.desc}
+    </div>
+
+    <div style="
+      display:flex;
+      gap:10px;
+      margin-bottom:18px;
+      flex-wrap:wrap;
+    ">
+
+      <div style="
+        background:rgba(255,255,255,0.08);
+        padding:8px 14px;
+        border-radius:14px;
+        font-size:13px;
+      ">
+        🏆 Tay nghề tốt
+      </div>
+
+      <div style="
+        background:rgba(255,255,255,0.08);
+        padding:8px 14px;
+        border-radius:14px;
+        font-size:13px;
+      ">
+        🚗 Tận nơi
+      </div>
+
+      <div style="
+        background:rgba(255,255,255,0.08);
+        padding:8px 14px;
+        border-radius:14px;
+        font-size:13px;
+      ">
+        👍 Nhiều khách chọn
+      </div>
+
+    </div>
+
+    <button
+      class="book-btn"
+      onclick="chooseMassage('${person.name}','${person.skill}')"
+    >
+      📞 Chọn Người Này
+    </button>
+
+  </div>
+
+</div>
+
+`
+
+})
+
+}
+
+
+async function chooseMassage(name,skill){
+
+const phone = prompt(
+'Nhập số điện thoại để kỹ thuật viên có thể liên hệ với bạn (bắt buộc)'
+)
+
+if(!phone){
+return
+}
+
+await fetch('/api/send-location', {
+
+method:'POST',
+
+headers:{
+  'Content-Type':'application/json'
+},
+
+body: JSON.stringify({
+
+  lat: window.userLat,
+  lng: window.userLng,
+
+  massageName:name,
+
+  skill:skill,
+
+  phone:phone
+
+})
+
+})
+
+alert(
+'✅ Cảm ơn anh đã ghé thăm. Em sẽ liên hệ với anh sớm nhất có thể để tư vấn và đặt lịch hẹn. Chúc anh một ngày tốt lành! ❤️'
+)
+
+}
+
+
+</script>
+
+</body>
+</html>
